@@ -5,7 +5,7 @@ Mengikuti standar notasi algoritmik **Universitas Telkom (Pengenalan Pemrograman
 ```text
 program Simulasi_Antrean_IGD
 kamus
-    sisaBiasa, sisaIsolasi, batasWaktu, sisaWaktu, durasi : integer
+    sisaBiasa, sisaIsolasi, batasWaktu, sisaWaktu, durasi, i : integer
     waktuBerjalan, totalTunggu, merah, kuning, hijau : integer
     pakaiIsolasi, tertunda, tertangani : integer
     nama, triase, inputIsolasi, lanjut : string
@@ -167,5 +167,22 @@ algoritma
     output("Sisa Ruang Isolasi :", sisaIsolasi)
     output("Sisa Jam Jaga Dokter :", sisaWaktu, "/", batasWaktu, "menit (Terpakai", persenWaktu, "%)")
     output("Rata-rata Waktu Tunggu :", rataTunggu, "menit")
+    output("Grafik Ringkasan Pasien (1 * = 1 orang):")
+    output("  Merah : ")
+    for i ← 1 to merah do
+        output("*")
+    endfor
+    output("  Kuning : ")
+    for i ← 1 to kuning do
+        output("*")
+    endfor
+    output("  Hijau : ")
+    for i ← 1 to hijau do
+        output("*")
+    endfor
+    output("  Tertunda : ")
+    for i ← 1 to tertunda do
+        output("*")
+    endfor
 endprogram
 ```

@@ -10,7 +10,7 @@ import "fmt"
 // =========================================================================
 
 func main() {
-	var sisaBiasa, sisaIsolasi, batasWaktu, sisaWaktu, durasi int
+	var sisaBiasa, sisaIsolasi, batasWaktu, sisaWaktu, durasi, i int
 	var waktuBerjalan, totalTunggu, merah, kuning, hijau, pakaiIsolasi, tertunda, tertangani int
 	var nama, triase, inputIsolasi, lanjut, sampah string
 	var isolasi, ruangAda, valid bool
@@ -186,5 +186,27 @@ func main() {
 	fmt.Printf("Sisa Ruang Isolasi       : %d ruang\n", sisaIsolasi)
 	fmt.Printf("Sisa Jam Jaga Dokter     : %d / %d menit (Terpakai %.2f%%)\n", sisaWaktu, batasWaktu, persenWaktu)
 	fmt.Printf("Rata-rata Waktu Tunggu   : %.2f menit\n", rataTunggu)
+	fmt.Println("------------------------------------------------")
+	fmt.Println("Grafik Ringkasan Pasien (1 * = 1 orang):")
+	fmt.Print("  Merah   : ")
+	for i = 1; i <= merah; i++ {
+		fmt.Print("*")
+	}
+	fmt.Printf(" (%d)\n", merah)
+	fmt.Print("  Kuning  : ")
+	for i = 1; i <= kuning; i++ {
+		fmt.Print("*")
+	}
+	fmt.Printf(" (%d)\n", kuning)
+	fmt.Print("  Hijau   : ")
+	for i = 1; i <= hijau; i++ {
+		fmt.Print("*")
+	}
+	fmt.Printf(" (%d)\n", hijau)
+	fmt.Print("  Tertunda: ")
+	for i = 1; i <= tertunda; i++ {
+		fmt.Print("*")
+	}
+	fmt.Printf(" (%d)\n", tertunda)
 	fmt.Println("================================================")
 }
