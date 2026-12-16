@@ -12,6 +12,7 @@ import "fmt"
 func main() {
 	var sisaBiasa, sisaIsolasi, batasWaktu, sisaWaktu, durasi, i int
 	var waktuBerjalan, totalTunggu, merah, kuning, hijau, pakaiIsolasi, tertunda, tertangani int
+	var jamTunggu, menitTunggu, jamSisa, menitSisa, jamTerpakai, menitTerpakai int
 	var nama, triase, inputIsolasi, lanjut, sampah string
 	var isolasi, ruangAda, valid bool
 	var rataTunggu, persenWaktu float64
@@ -70,7 +71,7 @@ func main() {
 	}
 	sisaWaktu = batasWaktu
 
-	// BLOK 2: Input & Validasi Pasien (While-Loop)
+	// BLOK 2: Input & Validasi Pasien (While-Loop & Nested Repeat-Until)
 	lanjut = "y"
 	for lanjut == "y" || lanjut == "Y" {
 		fmt.Println("\n--- INPUT DATA PASIEN ---")
@@ -131,7 +132,10 @@ func main() {
 			fmt.Printf("-> %s TERTUNDA: Durasi (%d mnt) melebihi sisa jam jaga (%d mnt).\n", nama, durasi, sisaWaktu)
 		} else {
 			totalTunggu = totalTunggu + waktuBerjalan
-			fmt.Printf("-> %s TERTANGANI (Waktu tunggu: %d menit)\n", nama, waktuBerjalan)
+			jamTunggu = waktuBerjalan / 60
+			menitTunggu = waktuBerjalan % 60
+			fmt.Printf("-> %s TERTANGANI (Waktu tunggu: %d menit / %d jam %d menit)\n", nama, waktuBerjalan, jamTunggu, menitTunggu)
+
 			waktuBerjalan = waktuBerjalan + durasi
 			sisaWaktu = sisaWaktu - durasi
 
@@ -151,7 +155,9 @@ func main() {
 			}
 		}
 
-		fmt.Printf("   [Sisa] Biasa: %d | Isolasi: %d | Jam Jaga: %d menit\n", sisaBiasa, sisaIsolasi, sisaWaktu)
+		jamSisa = sisaWaktu / 60
+		menitSisa = sisaWaktu % 60
+		fmt.Printf("   [Sisa] Biasa: %d | Isolasi: %d | Jam Jaga: %d menit (%d jam %d menit)\n", sisaBiasa, sisaIsolasi, sisaWaktu, jamSisa, menitSisa)
 
 		for valid = false; !valid; {
 			fmt.Print("Tambah pasien lagi? (y/n)          : ")
@@ -164,7 +170,7 @@ func main() {
 		}
 	}
 
-	// BLOK 4: Rekap Akhir Shift (Aman dari Pembagian dengan Nol)
+	// BLOK 4: Rekap Akhir Shift & Grafik (Aman dari Pembagian Nol)
 	tertangani = merah + kuning + hijau
 	if tertangani > 0 {
 		rataTunggu = float64(totalTunggu) / float64(tertangani)
@@ -172,6 +178,8 @@ func main() {
 		rataTunggu = 0.0
 	}
 	persenWaktu = (float64(waktuBerjalan) / float64(batasWaktu)) * 100.0
+	jamTerpakai = waktuBerjalan / 60
+	menitTerpakai = waktuBerjalan % 60
 
 	fmt.Println("\n================================================")
 	fmt.Println("              REKAP AKHIR SHIFT IGD             ")
@@ -184,7 +192,8 @@ func main() {
 	fmt.Printf("Pasien Tertunda          : %d orang\n", tertunda)
 	fmt.Printf("Sisa Ruang Biasa         : %d ruang\n", sisaBiasa)
 	fmt.Printf("Sisa Ruang Isolasi       : %d ruang\n", sisaIsolasi)
-	fmt.Printf("Sisa Jam Jaga Dokter     : %d / %d menit (Terpakai %.2f%%)\n", sisaWaktu, batasWaktu, persenWaktu)
+	fmt.Printf("Total Waktu Terpakai     : %d menit (%d jam %d menit / %.2f%%)\n", waktuBerjalan, jamTerpakai, menitTerpakai, persenWaktu)
+	fmt.Printf("Sisa Jam Jaga Dokter     : %d / %d menit\n", sisaWaktu, batasWaktu)
 	fmt.Printf("Rata-rata Waktu Tunggu   : %.2f menit\n", rataTunggu)
 	fmt.Println("------------------------------------------------")
 	fmt.Println("Grafik Ringkasan Pasien (1 * = 1 orang):")
