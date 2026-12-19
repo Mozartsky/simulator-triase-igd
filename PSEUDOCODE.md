@@ -1,8 +1,6 @@
 # Pseudocode: Program Simulasi Pengelolaan Antrean IGD
 
-Mengikuti standar notasi algoritmik **Universitas Telkom (Pengenalan Pemrograman / BKPP)**: `program`, `kamus`, `algoritma`, tanda panah `←`, `div`, `mod`, `real(...)`, `repeat ... until`, `while ... do ... endwhile`, `for ... to ... do ... endfor`, `if ... then ... endif`, dan `endprogram`.
-
-> **Catatan notasi:** `output(...)` mencetak teks/nilai ke layar; khusus `output("*")` di dalam perulangan `for` dicetak sebaris tanpa pindah baris (setara `fmt.Print("*")`).
+Catatan: `output("*")` di dalam perulangan `for` dicetak sebaris tanpa pindah baris (sama seperti `fmt.Print("*")`).
 
 ```text
 program Simulasi_Antrean_IGD
